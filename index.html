@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator Training</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 24px;
+      width: 320px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    h2 { margin: 0 0 16px; text-align: center; font-size: 1.3rem; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+      background: #0d1117;
+      color: #fff;
+      font-size: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #238636;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #2ea043; }
+    .result {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🧮 Hesap Makinesi</h2>
+    <input type="number" id="num1" placeholder="İlk numarayı girin" step="any" />
+    <input type="number" id="num2" placeholder="İkinci numarayı girin" step="any" />
+    <div class="grid">
+      <button onclick="hesapla('+')">+</button>
+      <button onclick="hesapla('-')">-</button>
+      <button onclick="hesapla('*')">*</button>
+      <button onclick="hesapla('/')">/</button>
+      <button onclick="hesapla('hyp')">hyp</button>
+      <button onclick="hesapla('med')">med</button>
+    </div>
+    <div class="result" id="sonuc">Sonuç: -</div>
+  </div>
+
+  <script>
+    function hesapla(op) {
+      const n1 = parseFloat(document.getElementById("num1").value);
+      const n2 = parseFloat(document.getElementById("num2").value);
+      const ekran = document.getElementById("sonuc");
+
+      if (isNaN(n1) || isNaN(n2)) {
+        ekran.textContent = "Lütfen iki sayı girin!";
+        return;
+      }
+
+      let res;
+      if (op === "+") res = n1 + n2;
+      else if (op === "-") res = n1 - n2;
+      else if (op === "*") res = n1 * n2;
+      else if (op === "/") {
+        if (n2 === 0) {
+          ekran.textContent = "Sıfıra bölünemez!";
+          return;
+        }
+        res = n1 / n2;
+      } else if (op === "hyp") res = Math.sqrt(n1 ** 2 + n2 ** 2);
+      else if (op === "med") res = (n1 + n2) / 2;
+
+      ekran.textContent = `Sonuç: ${Math.round(res)} (${Number(res.toFixed(4))})`;
+    }
+  </script>
+</body>
+</html>
